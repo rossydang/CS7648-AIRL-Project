@@ -1,0 +1,220 @@
+{
+  "schema_version": 4,
+  "kl_metric": "D_KL(T_A || T_B_delta), natural-log units (nats)",
+  "kl_interpolation": "KL(source || target_delta) = delta * KL(source || target_full)",
+  "min_endpoint_kl_nats": 0.05,
+  "max_endpoint_kl_nats": 0.5,
+  "invalid_action_behavior": "wall-directed actions forbidden and not logged",
+  "dynamics_version": "kl_wall_safe_v4",
+  "dynamics_seed": 2026,
+  "grid_size": 5,
+  "delta_level": 5,
+  "delta_effective": 0.5,
+  "task": "target",
+  "goal": [
+    0,
+    0
+  ],
+  "goal_a": [
+    0,
+    4
+  ],
+  "goal_b": [
+    0,
+    0
+  ],
+  "wumpus": [
+    2,
+    2
+  ],
+  "start": [
+    4,
+    0
+  ],
+  "state_encoding": "row * grid_size + col",
+  "action_encoding": {
+    "0": "UP",
+    "1": "RIGHT",
+    "2": "DOWN",
+    "3": "LEFT"
+  },
+  "completed": true,
+  "final_state": 0,
+  "transitions": [
+    [
+      17,
+      1,
+      22,
+      -0.01,
+      false
+    ],
+    [
+      22,
+      1,
+      21,
+      -0.01,
+      false
+    ],
+    [
+      21,
+      1,
+      22,
+      -0.01,
+      false
+    ],
+    [
+      22,
+      0,
+      17,
+      -0.01,
+      false
+    ],
+    [
+      17,
+      1,
+      22,
+      -0.01,
+      false
+    ],
+    [
+      22,
+      1,
+      23,
+      -0.01,
+      false
+    ],
+    [
+      23,
+      1,
+      22,
+      -0.01,
+      false
+    ],
+    [
+      22,
+      1,
+      21,
+      -0.01,
+      false
+    ],
+    [
+      21,
+      1,
+      22,
+      -0.01,
+      false
+    ],
+    [
+      22,
+      0,
+      17,
+      -0.01,
+      false
+    ],
+    [
+      17,
+      1,
+      16,
+      -0.01,
+      false
+    ],
+    [
+      16,
+      1,
+      17,
+      -0.01,
+      false
+    ],
+    [
+      17,
+      1,
+      18,
+      -0.01,
+      false
+    ],
+    [
+      18,
+      1,
+      23,
+      -0.01,
+      false
+    ],
+    [
+      23,
+      1,
+      24,
+      -0.01,
+      false
+    ],
+    [
+      24,
+      0,
+      19,
+      -0.01,
+      false
+    ],
+    [
+      19,
+      0,
+      14,
+      -0.01,
+      false
+    ],
+    [
+      14,
+      0,
+      9,
+      -0.01,
+      false
+    ],
+    [
+      9,
+      3,
+      8,
+      -0.01,
+      false
+    ],
+    [
+      8,
+      0,
+      3,
+      -0.01,
+      false
+    ],
+    [
+      3,
+      3,
+      4,
+      -0.01,
+      false
+    ],
+    [
+      4,
+      3,
+      3,
+      -0.01,
+      false
+    ],
+    [
+      3,
+      3,
+      2,
+      -0.01,
+      false
+    ],
+    [
+      2,
+      3,
+      1,
+      -0.01,
+      false
+    ],
+    [
+      1,
+      3,
+      0,
+      1.0,
+      true
+    ]
+  ]
+}
