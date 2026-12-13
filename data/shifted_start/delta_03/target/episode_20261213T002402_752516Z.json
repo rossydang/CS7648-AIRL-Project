@@ -1,0 +1,171 @@
+{
+  "schema_version": 5,
+  "invalid_action_behavior": "wall-directed actions forbidden and not logged",
+  "world": "shifted_start",
+  "collected_in_world": "shifted_start",
+  "demonstrator": "human",
+  "dynamics_version": "scenario_slip_v1",
+  "dynamics_seed": 2026,
+  "grid_size": 7,
+  "delta_level": 3,
+  "delta_effective": 0.3,
+  "task": "target",
+  "goal": [
+    0,
+    0
+  ],
+  "goal_a": [
+    0,
+    6
+  ],
+  "goal_b": [
+    0,
+    0
+  ],
+  "hazards": [
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      5
+    ]
+  ],
+  "start": [
+    6,
+    0
+  ],
+  "state_encoding": "row * grid_size + col",
+  "action_encoding": {
+    "0": "UP",
+    "1": "RIGHT",
+    "2": "DOWN",
+    "3": "LEFT"
+  },
+  "completed": true,
+  "final_state": 16,
+  "transitions": [
+    [
+      42,
+      0,
+      43,
+      -0.01,
+      false
+    ],
+    [
+      43,
+      0,
+      36,
+      -0.01,
+      false
+    ],
+    [
+      36,
+      1,
+      37,
+      -0.01,
+      false
+    ],
+    [
+      37,
+      0,
+      30,
+      -0.01,
+      false
+    ],
+    [
+      30,
+      0,
+      23,
+      -0.01,
+      false
+    ],
+    [
+      23,
+      3,
+      16,
+      -1.0,
+      true
+    ]
+  ],
+  "scenario": {
+    "name": "shifted_start",
+    "title": "Shifted start state",
+    "description": "Source demos start in the bottom-right corner and walk up the right edge to A. In World B the agent starts in the bottom-left corner, in states the source demonstrations never visited, and must cross a field of scattered pits.",
+    "question": "Do AIRL values generalise to unvisited states where BC can only act uniformly?",
+    "size": 7,
+    "goal_a": [
+      0,
+      6
+    ],
+    "goal_b": [
+      0,
+      0
+    ],
+    "starts_a": [
+      [
+        6,
+        6
+      ]
+    ],
+    "starts_b": [
+      [
+        6,
+        0
+      ]
+    ],
+    "hazards_a": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "hazards_b": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "base_slip_a": 0.05,
+    "base_slip_b": 0.2,
+    "slip_cells_a": [],
+    "slip_cells_b": [],
+    "source_name": "shifted_start",
+    "max_steps": 100,
+    "dynamics_version": "scenario_slip_v1",
+    "slip_rule": "slip(s,a)=max(map[s], map[s+a]); slip mass split over legal perpendicular directions; B_delta = (1-delta)*A + delta*B_full"
+  }
+}

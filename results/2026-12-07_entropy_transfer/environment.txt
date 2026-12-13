@@ -1,0 +1,6 @@
+date: 2026-12-07
+git_commit: 94287de114a421df50087b6c98cc623abe37c7bd (transfer_policy.py, test_transfer_policy.py and run_airl_policy.py changes were uncommitted; see code/)
+Python 3.12.12
+numpy 2.3.4
+matplotlib 3.10.7
+platform Linux-7.0.0-38-generic-x86_64-with-glibc2.39

@@ -1,0 +1,272 @@
+{
+  "schema_version": 5,
+  "invalid_action_behavior": "wall-directed actions forbidden and not logged",
+  "world": "bridge",
+  "collected_in_world": "bridge",
+  "demonstrator": "human",
+  "dynamics_version": "scenario_slip_v1",
+  "dynamics_seed": 2026,
+  "grid_size": 7,
+  "delta_level": 6,
+  "delta_effective": 0.6,
+  "task": "target",
+  "goal": [
+    0,
+    6
+  ],
+  "goal_a": [
+    3,
+    6
+  ],
+  "goal_b": [
+    0,
+    6
+  ],
+  "hazards": [
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "start": [
+    3,
+    0
+  ],
+  "state_encoding": "row * grid_size + col",
+  "action_encoding": {
+    "0": "UP",
+    "1": "RIGHT",
+    "2": "DOWN",
+    "3": "LEFT"
+  },
+  "completed": true,
+  "final_state": 6,
+  "transitions": [
+    [
+      21,
+      0,
+      14,
+      -0.01,
+      false
+    ],
+    [
+      14,
+      0,
+      7,
+      -0.01,
+      false
+    ],
+    [
+      7,
+      0,
+      0,
+      -0.01,
+      false
+    ],
+    [
+      0,
+      1,
+      1,
+      -0.01,
+      false
+    ],
+    [
+      1,
+      1,
+      2,
+      -0.01,
+      false
+    ],
+    [
+      2,
+      1,
+      3,
+      -0.01,
+      false
+    ],
+    [
+      3,
+      1,
+      4,
+      -0.01,
+      false
+    ],
+    [
+      4,
+      1,
+      11,
+      -0.01,
+      false
+    ],
+    [
+      11,
+      0,
+      4,
+      -0.01,
+      false
+    ],
+    [
+      4,
+      1,
+      5,
+      -0.01,
+      false
+    ],
+    [
+      5,
+      1,
+      6,
+      1.0,
+      true
+    ]
+  ],
+  "scenario": {
+    "name": "bridge",
+    "title": "Bridge vs detour",
+    "description": "A short bridge between two pit rows leads straight to Goal A. In A the bridge is paved (no slip); in B it is icy and slipping sideways drops you into a pit. A long detour along the top or bottom edge is always safe.",
+    "question": "Does the uncertainty penalty steer the A policy off the icy bridge onto the detour?",
+    "size": 7,
+    "goal_a": [
+      3,
+      6
+    ],
+    "goal_b": [
+      0,
+      6
+    ],
+    "starts_a": [
+      [
+        3,
+        0
+      ]
+    ],
+    "starts_b": [
+      [
+        3,
+        0
+      ]
+    ],
+    "hazards_a": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "hazards_b": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "base_slip_a": 0.05,
+    "base_slip_b": 0.1,
+    "slip_cells_a": [
+      [
+        3,
+        1,
+        0.0
+      ],
+      [
+        3,
+        2,
+        0.0
+      ],
+      [
+        3,
+        3,
+        0.0
+      ],
+      [
+        3,
+        4,
+        0.0
+      ],
+      [
+        3,
+        5,
+        0.0
+      ]
+    ],
+    "slip_cells_b": [
+      [
+        3,
+        2,
+        0.5
+      ],
+      [
+        3,
+        3,
+        0.5
+      ],
+      [
+        3,
+        4,
+        0.5
+      ]
+    ],
+    "source_name": "bridge",
+    "max_steps": 100,
+    "dynamics_version": "scenario_slip_v1",
+    "slip_rule": "slip(s,a)=max(map[s], map[s+a]); slip mass split over legal perpendicular directions; B_delta = (1-delta)*A + delta*B_full"
+  }
+}

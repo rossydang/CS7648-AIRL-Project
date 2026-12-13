@@ -1,0 +1,262 @@
+{
+  "schema_version": 5,
+  "invalid_action_behavior": "wall-directed actions forbidden and not logged",
+  "world": "patchy_ice_far",
+  "collected_in_world": "patchy_ice_far",
+  "demonstrator": "human",
+  "dynamics_version": "scenario_slip_v1",
+  "dynamics_seed": 2026,
+  "grid_size": 7,
+  "delta_level": 7,
+  "delta_effective": 0.7,
+  "task": "target",
+  "goal": [
+    0,
+    0
+  ],
+  "goal_a": [
+    0,
+    6
+  ],
+  "goal_b": [
+    0,
+    0
+  ],
+  "hazards": [
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "start": [
+    6,
+    0
+  ],
+  "state_encoding": "row * grid_size + col",
+  "action_encoding": {
+    "0": "UP",
+    "1": "RIGHT",
+    "2": "DOWN",
+    "3": "LEFT"
+  },
+  "completed": true,
+  "final_state": 0,
+  "transitions": [
+    [
+      42,
+      0,
+      35,
+      -0.01,
+      false
+    ],
+    [
+      35,
+      0,
+      28,
+      -0.01,
+      false
+    ],
+    [
+      28,
+      0,
+      29,
+      -0.01,
+      false
+    ],
+    [
+      29,
+      0,
+      22,
+      -0.01,
+      false
+    ],
+    [
+      22,
+      3,
+      21,
+      -0.01,
+      false
+    ],
+    [
+      21,
+      0,
+      14,
+      -0.01,
+      false
+    ],
+    [
+      14,
+      0,
+      7,
+      -0.01,
+      false
+    ],
+    [
+      7,
+      0,
+      8,
+      -0.01,
+      false
+    ],
+    [
+      8,
+      0,
+      1,
+      -0.01,
+      false
+    ],
+    [
+      1,
+      3,
+      8,
+      -0.01,
+      false
+    ],
+    [
+      8,
+      3,
+      1,
+      -0.01,
+      false
+    ],
+    [
+      1,
+      3,
+      0,
+      1.0,
+      true
+    ]
+  ],
+  "scenario": {
+    "name": "patchy_ice_far",
+    "title": "Patchy ice (ice far from pits)",
+    "description": "World A has uniform low slip. In World B some cells are icy (slip 0.5): Ice covers the cells furthest from any pit; slipping there costs time but is harmless, while the ice-free cells hug the pits.",
+    "question": "Does the entropy penalty hurt when uncertainty and danger are anti-correlated?",
+    "size": 7,
+    "goal_a": [
+      0,
+      6
+    ],
+    "goal_b": [
+      0,
+      0
+    ],
+    "starts_a": [
+      [
+        6,
+        0
+      ]
+    ],
+    "starts_b": [
+      [
+        6,
+        0
+      ]
+    ],
+    "hazards_a": [
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "hazards_b": [
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "base_slip_a": 0.05,
+    "base_slip_b": 0.1,
+    "slip_cells_a": [],
+    "slip_cells_b": [
+      [
+        0,
+        1,
+        0.5
+      ],
+      [
+        0,
+        2,
+        0.5
+      ],
+      [
+        1,
+        0,
+        0.5
+      ],
+      [
+        1,
+        1,
+        0.5
+      ],
+      [
+        2,
+        0,
+        0.5
+      ],
+      [
+        2,
+        6,
+        0.5
+      ],
+      [
+        4,
+        0,
+        0.5
+      ],
+      [
+        5,
+        0,
+        0.5
+      ],
+      [
+        5,
+        1,
+        0.5
+      ],
+      [
+        5,
+        3,
+        0.5
+      ],
+      [
+        6,
+        1,
+        0.5
+      ],
+      [
+        6,
+        3,
+        0.5
+      ]
+    ],
+    "source_name": "patchy_ice",
+    "max_steps": 100,
+    "dynamics_version": "scenario_slip_v1",
+    "slip_rule": "slip(s,a)=max(map[s], map[s+a]); slip mass split over legal perpendicular directions; B_delta = (1-delta)*A + delta*B_full"
+  }
+}

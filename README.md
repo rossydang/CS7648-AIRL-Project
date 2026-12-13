@@ -1,15 +1,54 @@
 # AIRL Wumpus — wall-safe KL-calibrated dynamics
 
-Run with Python 3.10+:
+Run with Python 3.10+. Create a virtual environment and install the package in editable mode (this also installs the dependencies):
 
 ```bash
-python -m pip install -r requirements.txt
-python gui.py
+python -m venv my_env && source my_env/bin/activate
+python -m pip install -e .
+python scripts/gui.py
 ```
+
+## Project structure
+
+```
+src/airl_transfer/   library code (import as airl_transfer.*): worlds, environment, collect, gui,
+                     train_airl, transfer_policy, run_experiment, experiment_plots/report, paths
+scripts/             entry points and helpers (gui, run_experiment, train_airl, generate_demos,
+                     paper_plots, publish_results, visualize_*, analyze_data, ...)
+tests/               unittest suite
+data/                human demonstrations, data/<world>/delta_XX/{source,target}/*.json
+policies/            saved BC policies
+docs/                proposal, docs/worlds/ (one page per world), docs/methods/ (one page per method)
+results/             tracked, curated results: per run setup, comparison tables, main plots
+local_results/       gitignored, full outputs of every run (experiments/, transfer/, rollouts/, mle/, logs/)
+```
+
+Paths are resolved from the repository root (`src/airl_transfer/paths.py`), so scripts can be run from any directory.
+Full runs go to `local_results/`. To share a run, publish a small summary into the tracked `results/` folder:
+
+```bash
+python scripts/publish_results.py 2026-12-13_beta_sweep --extra local_results/BETA_SWEEP_2026-12-13.md
+```
+
+## Worlds and one-command experiments
+
+Besides the original Wumpus world, `src/airl_transfer/worlds.py` defines 7x7 transfer scenarios: `bridge` (icy bridge vs. detour), `shifted_start` (World B starts elsewhere), `patchy_ice_near` / `patchy_ice_far` / `patchy_ice_random` (ice next to / far from / unrelated to pits), and `new_hazard` (a pit in B closes the A route). See [docs/worlds/](docs/worlds/README.md) for one page per world (layout, transition generation, expected outcome), [docs/methods/](docs/methods/README.md) for one page per compared method, and `SCRIPT_REFERENCE.md` for the scripts.
+
+**Collecting data** (`python scripts/gui.py`, press `M` to choose the world, `T` for source/target, left/right for delta):
+
+| world | source demos (World A, Goal A) | target demos (World B, Goal B) |
+|---|---|---|
+| `bridge`, `shifted_start`, `new_hazard` | 30–50 episodes | ~20 episodes at each of delta 0.0, 0.5, 1.0 |
+| `patchy_ice_*` | 30–50 episodes **once** (shared by all three variants) | ~20 episodes per variant at delta 0.0, 0.5, 1.0 |
+
+Follow the hint shown in the menu (e.g. for `bridge` targets, a careful expert avoids the icy bridge). More target episodes per delta give better `T_B_hat` estimates.
+
+**Running:** `python scripts/run_experiment.py --world bridge` trains AIRL, evaluates all methods at every delta that has target data and writes a report, CSVs, arrays, figures and a copy of the input data to `local_results/experiments/bridge/<timestamp>/`. To test the pipeline without human data: `python scripts/generate_demos.py --world bridge --task source --episodes 40`, `python scripts/generate_demos.py --world bridge --task target --delta-levels 0 5 10 --episodes 25`, then `python scripts/run_experiment.py --world bridge --data-root data_synthetic`.
 
 ## Controls
 
-- **G** (menu): cycle grid sizes 3×3, 5×5, 7×7, 9×9
+- **M** (menu): cycle world layouts (see above)
+- **G** (menu): cycle grid sizes 3×3, 5×5, 7×7, 9×9 (classic world only)
 - **Left / Right** (menu): set dynamics level 0–10, i.e. delta = level / 10
 - **T** (menu): toggle Source Goal A / Target Goal B; **Enter**: play
 - **WASD / arrows**: execute valid movements, sampled from the true transition distribution
@@ -70,7 +109,7 @@ The dynamics version is now `kl_wall_safe_v4`; older demonstrations are **exclud
 ## Tests
 
 ```bash
-python -m unittest discover -v
+python -m unittest discover -s tests -v
 ```
 
 The test suite checks all four grid sizes, source and target constraints, boundary actions, probability normalization, KL interpolation at every delta level, dataset/policy saving, and automatic terminal reset. A graphical Pygame rendering test is not included.

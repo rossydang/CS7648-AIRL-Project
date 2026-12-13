@@ -1,0 +1,180 @@
+{
+  "command": "python run_experiment.py --world shifted_start --reuse-airl experiment_results/shifted_start/2026-12-13_full/airl --output experiment_results/shifted_start/2026-12-13_beta_sweep --betas 0 0.01 0.025 0.05 0.1 0.25 0.5 1 2 4 8 16 32 64 128 256 512 1024 2048 4096",
+  "args": {
+    "world": "shifted_start",
+    "grid_size": 7,
+    "data_root": "data",
+    "output": "experiment_results/shifted_start/2026-12-13_beta_sweep",
+    "delta_levels": null,
+    "dynamics_seed": 2026,
+    "reuse_airl": "experiment_results/shifted_start/2026-12-13_full/airl",
+    "airl_iterations": 150,
+    "airl_seed": 42,
+    "airl_temperature": 0.25,
+    "alphas": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "betas": [
+      0.0,
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0,
+      256.0,
+      512.0,
+      1024.0,
+      2048.0,
+      4096.0
+    ],
+    "prior": 1.0,
+    "tune_episodes": 1000,
+    "test_episodes": 4000,
+    "tune_seed": 1000,
+    "test_seed": 5000,
+    "max_steps": 100,
+    "methods": [
+      "bc",
+      "airl",
+      "airl_greedy",
+      "alpha_only",
+      "proposed",
+      "value_shift",
+      "count_penalty",
+      "pessimistic_replan",
+      "oracle_entropy",
+      "oracle_replan"
+    ],
+    "no_plots": false,
+    "no_copy_data": false,
+    "quick": false
+  },
+  "world": {
+    "name": "shifted_start",
+    "title": "Shifted start state",
+    "description": "Source demos start in the bottom-right corner and walk up the right edge to A. In World B the agent starts in the bottom-left corner, in states the source demonstrations never visited, and must cross a field of scattered pits.",
+    "question": "Do AIRL values generalise to unvisited states where BC can only act uniformly?",
+    "size": 7,
+    "goal_a": [
+      0,
+      6
+    ],
+    "goal_b": [
+      0,
+      0
+    ],
+    "starts_a": [
+      [
+        6,
+        6
+      ]
+    ],
+    "starts_b": [
+      [
+        6,
+        0
+      ]
+    ],
+    "hazards_a": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "hazards_b": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        5
+      ]
+    ],
+    "base_slip_a": 0.05,
+    "base_slip_b": 0.2,
+    "slip_cells_a": [],
+    "slip_cells_b": [],
+    "source_name": "shifted_start",
+    "max_steps": 100,
+    "dynamics_version": "scenario_slip_v1",
+    "slip_rule": "slip(s,a)=max(map[s], map[s+a]); slip mass split over legal perpendicular directions; B_delta = (1-delta)*A + delta*B_full"
+  },
+  "airl_config": {
+    "world": "shifted_start",
+    "grid_size": 7,
+    "data_root": "data",
+    "output": "experiment_results/shifted_start/2026-12-13_full/airl",
+    "dynamics_seed": 2026,
+    "seed": 42,
+    "iterations": 150,
+    "disc_updates": 12,
+    "batch_size": 128,
+    "rollouts": 55,
+    "max_steps": 100,
+    "gamma": 0.95,
+    "temperature": 0.25,
+    "learning_rate": 0.6,
+    "l2": 0.001,
+    "policy_step": 0.5,
+    "eval_rollouts": 200
+  },
+  "airl_stats": {
+    "expert_episodes": 50,
+    "expert_transitions": 324,
+    "evaluation": {
+      "goal_rate": 0.845,
+      "wumpus_rate": 0.155,
+      "timeout_rate": 0.0,
+      "avg_length": 7.825,
+      "avg_return": 0.62175
+    },
+    "saved_at_utc": "2026-12-13T01:19:50.776485+00:00"
+  },
+  "methods_doc": "bc                  frequency behaviour cloning of source demos (uniform in unvisited states)\n  airl                stored AIRL policy, softmax(Q_A / temperature)\n  airl_greedy         argmax_a Q_A\n  alpha_only          softmax(alpha Q_A), alpha tuned               (ablation: no uncertainty)\n  proposed            softmax(alpha Q_A - beta U_B_hat)             (the proposal)\n  count_penalty       softmax(alpha Q_A - beta / sqrt(1 + N_B))     (diagnostic: \"was it demonstrated?\")\n  value_shift         softmax(alpha Q_A - beta D),  D = E_{T_A_hat}[W_A] - E_{T_B_hat}[W_A]\n                      (W_A = V_A with goal = max V_A, hazards = min V_A; value lost by the dynamics change)\n  pessimistic_replan  soft VI under T_B_hat with reward g_A - (beta/alpha) U_B_hat, temperature 1/alpha\n  oracle_entropy      softmax(alpha Q_A - beta U_B_true)            (privileged: true B entropy)\n  oracle_replan       optimal policy for true T_B, B hazards and TRUE reward, gamma 0.99 (privileged upper reference)",
+  "demo_files": 218,
+  "demo_files_copied": 218,
+  "git": {
+    "commit": "94287de114a421df50087b6c98cc623abe37c7bd"
+  },
+  "python": "3.12.12",
+  "numpy": "2.3.4",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "finished_utc": "2026-12-13T01:29:08.428931+00:00",
+  "runtime_seconds": 150.4
+}

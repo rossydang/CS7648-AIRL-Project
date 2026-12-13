@@ -1,0 +1,220 @@
+{
+  "schema_version": 5,
+  "invalid_action_behavior": "wall-directed actions forbidden and not logged",
+  "world": "patchy_ice_random",
+  "collected_in_world": "patchy_ice_random",
+  "demonstrator": "human",
+  "dynamics_version": "scenario_slip_v1",
+  "dynamics_seed": 2026,
+  "grid_size": 7,
+  "delta_level": 3,
+  "delta_effective": 0.3,
+  "task": "target",
+  "goal": [
+    0,
+    0
+  ],
+  "goal_a": [
+    0,
+    6
+  ],
+  "goal_b": [
+    0,
+    0
+  ],
+  "hazards": [
+    [
+      1,
+      4
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      5
+    ]
+  ],
+  "start": [
+    6,
+    0
+  ],
+  "state_encoding": "row * grid_size + col",
+  "action_encoding": {
+    "0": "UP",
+    "1": "RIGHT",
+    "2": "DOWN",
+    "3": "LEFT"
+  },
+  "completed": true,
+  "final_state": 0,
+  "transitions": [
+    [
+      42,
+      0,
+      35,
+      -0.01,
+      false
+    ],
+    [
+      35,
+      0,
+      28,
+      -0.01,
+      false
+    ],
+    [
+      28,
+      0,
+      21,
+      -0.01,
+      false
+    ],
+    [
+      21,
+      0,
+      14,
+      -0.01,
+      false
+    ],
+    [
+      14,
+      0,
+      7,
+      -0.01,
+      false
+    ],
+    [
+      7,
+      0,
+      0,
+      1.0,
+      true
+    ]
+  ],
+  "scenario": {
+    "name": "patchy_ice_random",
+    "title": "Patchy ice (randomly placed ice)",
+    "description": "World A has uniform low slip. In World B some cells are icy (slip 0.5): Ice covers randomly chosen cells (fixed seed), same number as the near variant.",
+    "question": "What does the entropy penalty do when ice is unrelated to danger?",
+    "size": 7,
+    "goal_a": [
+      0,
+      6
+    ],
+    "goal_b": [
+      0,
+      0
+    ],
+    "starts_a": [
+      [
+        6,
+        0
+      ]
+    ],
+    "starts_b": [
+      [
+        6,
+        0
+      ]
+    ],
+    "hazards_a": [
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "hazards_b": [
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "base_slip_a": 0.05,
+    "base_slip_b": 0.1,
+    "slip_cells_a": [],
+    "slip_cells_b": [
+      [
+        0,
+        3,
+        0.5
+      ],
+      [
+        1,
+        3,
+        0.5
+      ],
+      [
+        2,
+        0,
+        0.5
+      ],
+      [
+        2,
+        1,
+        0.5
+      ],
+      [
+        3,
+        3,
+        0.5
+      ],
+      [
+        3,
+        6,
+        0.5
+      ],
+      [
+        4,
+        4,
+        0.5
+      ],
+      [
+        5,
+        0,
+        0.5
+      ],
+      [
+        5,
+        1,
+        0.5
+      ],
+      [
+        5,
+        5,
+        0.5
+      ],
+      [
+        6,
+        1,
+        0.5
+      ],
+      [
+        6,
+        6,
+        0.5
+      ]
+    ],
+    "source_name": "patchy_ice",
+    "max_steps": 100,
+    "dynamics_version": "scenario_slip_v1",
+    "slip_rule": "slip(s,a)=max(map[s], map[s+a]); slip mass split over legal perpendicular directions; B_delta = (1-delta)*A + delta*B_full"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 4,
+  "kl_metric": "D_KL(T_A || T_B_delta), natural-log units (nats)",
+  "kl_interpolation": "KL(source || target_delta) = delta * KL(source || target_full)",
+  "min_endpoint_kl_nats": 0.05,
+  "max_endpoint_kl_nats": 0.5,
+  "invalid_action_behavior": "wall-directed actions forbidden and not logged",
+  "dynamics_version": "kl_wall_safe_v4",
+  "dynamics_seed": 2026,
+  "grid_size": 5,
+  "delta_level": 5,
+  "delta_effective": 0.5,
+  "task": "target",
+  "goal": [
+    0,
+    0
+  ],
+  "goal_a": [
+    0,
+    4
+  ],
+  "goal_b": [
+    0,
+    0
+  ],
+  "wumpus": [
+    2,
+    2
+  ],
+  "start": [
+    4,
+    0
+  ],
+  "state_encoding": "row * grid_size + col",
+  "action_encoding": {
+    "0": "UP",
+    "1": "RIGHT",
+    "2": "DOWN",
+    "3": "LEFT"
+  },
+  "completed": false,
+  "final_state": 22,
+  "transitions": [
+    [
+      20,
+      0,
+      21,
+      -0.01,
+      false
+    ],
+    [
+      21,
+      0,
+      22,
+      -0.01,
+      false
+    ]
+  ]
+}

@@ -1,0 +1,36 @@
+Baseline = AIRL policy, equivalent to alpha=4, beta=0
+BC = source behavior cloning from 55 episodes (1 unvisited nonterminal states act uniformly)
+Tuning on seed 1000 (500 eps); testing on seed 5000 (2000 eps)
+
+delta=0.0 | demos 11, coverage 10/80 | best alpha=8, beta=4 | policy TV 0.103
+   BC        goal  89.8%  wumpus  10.2%  steps  10.2  steps-to-goal  10.6  return +0.704
+   AIRL      goal  89.0%  wumpus  11.0%  steps  10.9  steps-to-goal  11.4  return +0.680
+   a=8 b=0   goal  93.0%  wumpus   7.0%  steps  10.1  steps-to-goal  10.5  return +0.768
+   Transfer  goal  93.3%  wumpus   6.7%  steps  10.2  steps-to-goal  10.5  return +0.775
+delta=0.1 | demos 23, coverage 16/80 | best alpha=8, beta=4 | policy TV 0.112
+   BC        goal  88.4%  wumpus  11.6%  steps  11.3  steps-to-goal  11.9  return +0.665
+   AIRL      goal  86.6%  wumpus  13.5%  steps  12.2  steps-to-goal  12.7  return +0.619
+   a=8 b=0   goal  90.9%  wumpus   9.1%  steps  11.3  steps-to-goal  11.8  return +0.715
+   Transfer  goal  90.8%  wumpus   9.2%  steps  11.3  steps-to-goal  11.7  return +0.712
+delta=0.2 | demos 12, coverage 20/80 | best alpha=16, beta=8 | policy TV 0.139
+   BC        goal  87.8%  wumpus  12.2%  steps  12.1  steps-to-goal  12.7  return +0.645
+   AIRL      goal  85.0%  wumpus  14.9%  steps  13.0  steps-to-goal  13.6  return +0.581
+   a=8 b=0   goal  91.3%  wumpus   8.6%  steps  12.2  steps-to-goal  12.6  return +0.715
+   Transfer  goal  92.5%  wumpus   7.5%  steps  12.1  steps-to-goal  12.4  return +0.738
+delta=0.5 | demos 28, coverage 39/80 | best alpha=16, beta=8 | policy TV 0.196
+   BC        goal  84.2%  wumpus  15.8%  steps  13.9  steps-to-goal  14.8  return +0.554
+   AIRL      goal  80.0%  wumpus  20.0%  steps  15.0  steps-to-goal  15.9  return +0.461
+   a=16 b=0  goal  90.1%  wumpus   9.8%  steps  14.2  steps-to-goal  14.8  return +0.671
+   Transfer  goal  92.2%  wumpus   7.8%  steps  14.3  steps-to-goal  14.6  return +0.712
+delta=0.8 | demos 11, coverage 18/80 | best alpha=16, beta=8 | policy TV 0.167
+   BC        goal  81.0%  wumpus  19.0%  steps  15.6  steps-to-goal  16.7  return +0.474
+   AIRL      goal  75.8%  wumpus  24.1%  steps  16.7  steps-to-goal  17.7  return +0.359
+   a=16 b=0  goal  87.2%  wumpus  12.8%  steps  16.2  steps-to-goal  16.8  return +0.591
+   Transfer  goal  89.3%  wumpus  10.7%  steps  16.3  steps-to-goal  16.7  return +0.634
+delta=1.0 | demos 26, coverage 40/80 | best alpha=16, beta=1 | policy TV 0.157
+   BC        goal  78.8%  wumpus  21.1%  steps  16.9  steps-to-goal  18.0  return +0.417
+   AIRL      goal  72.0%  wumpus  27.8%  steps  18.0  steps-to-goal  19.4  return +0.272
+   a=16 b=0  goal  86.0%  wumpus  13.9%  steps  17.6  steps-to-goal  18.2  return +0.555
+   Transfer  goal  87.0%  wumpus  12.8%  steps  17.8  steps-to-goal  18.3  return +0.574
+
+Saved results in: /home/havri/School/IRL/project/experiments/2026-12-07_entropy_transfer/results

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Virtual environments
+my_env/
+.venv/
+venv/
+env/
+
+# Full experiment outputs (large); curated summaries live in results/
+local_results/
+# Scratch outputs from the frozen experiment's reproduce.sh
+results/*/rerun/
+
+# Synthetic demos from generate_demos.py
+data_synthetic/
+
+# Editors / OS / tools
+.DS_Store
+.vscode/
+.idea/
+.github/modernize/
